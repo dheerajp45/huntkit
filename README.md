@@ -113,6 +113,8 @@ Your `my-data/` folder is never touched by updates.
 | The agent can't open a file | Paste the text in the chat instead. It will save it for you. |
 | The agent shows a job you've already seen | Say "check jobs.md for repeats". |
 | A LinkedIn page won't load | Paste the text of the page in the chat. |
+| LinkedIn says "Too Many Requests" | Normal after a few quick searches. The agent moves on to other sites; LinkedIn works again later. |
+| Naukri, Indeed or Glassdoor won't open | They often block agents. The agent finds the same job on LinkedIn or the company's careers page instead. |
 
 ## How huntkit stays honest
 

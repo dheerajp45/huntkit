@@ -11,7 +11,7 @@ agents wrote.
 - [ ] Materials read
 - [ ] Profile filled in
 - [ ] Review written
-- [ ] Resume made
+- [ ] Resume made (optional, can come later)
 
 ## Notes from the person
 

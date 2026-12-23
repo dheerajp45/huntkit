@@ -15,18 +15,40 @@ show them as a list with a source on every line.
 Open `skill/job-sites.md` and use the sites for their countries and
 situation. Search several of them, not just one.
 
-Search tips:
+**Start with LinkedIn's public job search.** It needs no login and can show
+only recent jobs. Open this address, replacing the words in `< >` and
+using `%20` for spaces:
 
+```
+https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=<role>&location=<city or country>&f_TPR=r604800&start=0
+```
+
+- `f_TPR=r604800` means "posted in the last 7 days". Use `r86400` for the
+  last 24 hours.
+- For more results, change `start=0` to `start=10`, then `start=20`.
+- Each result shows the company, title, place, how long ago it was posted,
+  and a link.
+
+**Go slowly with LinkedIn.** After a few quick requests it may answer "429
+Too Many Requests". If that happens, stop using LinkedIn for now and use the
+other sites. Don't retry the same page again and again.
+
+Other search tips:
+
+- **Don't trust dates in web search results.** A normal web search for
+  `site:linkedin.com/jobs/view` mostly returns old, closed jobs. Always open
+  the job and check the posted date.
 - Combine the role, level and place, for example
-  `"backend engineer" intern Bangalore`.
-- LinkedIn job pages are public. Search `site:linkedin.com/jobs/view` plus
-  the role and place.
-- LinkedIn posts often announce jobs before job sites do. Search
-  `site:linkedin.com/posts hiring` plus the role and place.
+  `"backend engineer" intern Bangalore 2027`.
+- LinkedIn posts sometimes announce jobs before job sites. Search
+  `site:linkedin.com/posts hiring` plus the role and place, and check each
+  post's date.
 - If they need visa sponsorship, add `visa sponsorship` to some searches.
-- When a job site shows a listing, search for the same job on the company's
-  own careers page. Use that link if you find it, because it's the most
-  reliable source.
+- For each job you like, find the same job on the **company's own careers
+  page**. Use that link as the main source, because it's the most reliable.
+  It also helps when a job site blocks you.
+- If a site blocks you (an error like 403 or 429, or a login wall), don't
+  fight it. Find the same job on LinkedIn or the careers page, or skip it.
 
 If you can't browse the web at all, tell the person. Don't guess jobs.
 

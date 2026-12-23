@@ -8,14 +8,37 @@ the next one.
 
 | Site | Good for |
 | --- | --- |
-| LinkedIn Jobs (search `site:linkedin.com/jobs/view`) | Almost every country and level |
-| LinkedIn posts (search `site:linkedin.com/posts hiring`) | Jobs founders and recruiters post themselves |
-| Company careers pages (often on `boards.greenhouse.io`, `jobs.lever.co`, `jobs.ashbyhq.com`) | The most reliable source for any job |
+| LinkedIn Jobs: the public search address in `find-jobs.md`, Step 2 | Almost every country and level, filtered to recent jobs |
+| LinkedIn posts (search `site:linkedin.com/posts hiring`) | Jobs founders and recruiters post themselves. Check the date. |
+| Company careers pages | The most reliable source for any job |
 | Wellfound (`wellfound.com`) | Startups |
 | Y Combinator jobs (`ycombinator.com/jobs`, `workatastartup.com`) | YC startups |
 | Hacker News "Who is hiring?" (posted on the first weekday of each month) | Tech startups, often remote |
 | Indeed | Many countries |
 | Glassdoor | Many countries |
+
+## Company job lists you can read directly
+
+Many companies list their jobs through a hiring system with a public list
+that needs no login. Replace `<company>` with the name used in the company's
+careers page address.
+
+| System | Address of the full job list |
+| --- | --- |
+| Greenhouse | `https://boards-api.greenhouse.io/v1/boards/<company>/jobs` |
+| Lever | `https://api.lever.co/v0/postings/<company>?mode=json` |
+| Ashby | `https://api.ashbyhq.com/posting-api/job-board/<company>` |
+
+These lists can be very long for big companies. Look for the role and place
+you need, and check the `updated_at` date.
+
+## Sites that often block agents
+
+Naukri, Indeed and Glassdoor often block automated visits (error 403) or show
+only part of a page. Web search can still find their listings, but the dates
+in search results can be old. If you can't open the listing itself, find the
+same job on LinkedIn or the company's careers page. If you can't confirm the
+job is open, skip it.
 
 ## Remote
 

@@ -3,7 +3,8 @@
 Goal: learn everything about the person, then give them one honest review with
 a clear list of fixes so they're ready to apply.
 
-Do the steps in order. Update `my-data/progress.md` after each step.
+Do the steps in order. After each step, update `my-data/progress.md` and tick
+the matching box in its "Setup" part.
 
 ## Step 1: Create their files
 

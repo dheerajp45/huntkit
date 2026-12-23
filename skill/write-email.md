@@ -72,6 +72,6 @@ Never send it yourself. When the person says they sent it:
 - Put a follow-up date (6 days later) in the "Next" column.
 - Add it to "Applications and emails sent" in `my-data/progress.md`.
 
-At the start of each session, check the "Next" column. If a follow-up date
-has passed and there's no reply, remind the person and show the follow-up
-draft.
+`skill/SKILL.md` checks for due follow-ups at the start of every session.
+When the person sends a follow-up, mark the row `follow-up sent YYYY-MM-DD`
+and clear the "Next" column.

@@ -15,6 +15,14 @@ read their materials, and write files in `my-data/`. You never send anything.
    Tell the person in one line where things stand.
 3. If `my-data/progress.md` does not exist, the person is new. Open
    `skill/setup.md`, even if they asked for something else first.
+4. If setup isn't finished (the Setup boxes in `progress.md` aren't all
+   ticked) and they ask for jobs or startups, first finish the missing setup
+   steps: the "Target" answers, reading their materials, and filling in the
+   profile. You can't judge fit without them. The resume step can wait.
+5. **Follow-ups due:** check the "Next" column in `my-data/jobs.md` and
+   `my-data/startups.md`. If a date has passed and the status is still
+   `sent`, remind the person and offer the follow-up from the draft in
+   `my-data/drafts/`.
 
 ## Then pick the task
 
