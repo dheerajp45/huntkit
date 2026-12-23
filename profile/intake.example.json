@@ -1,0 +1,16 @@
+{
+  "seniorities": ["entry-level", "new-grad"],
+  "roles": ["backend engineer", "full-stack engineer"],
+  "regions": ["US", "EU", "remote"],
+  "locations": ["Berlin", "Remote (EU hours)"],
+  "remote": "hybrid",
+  "workAuthorization": "US: F-1 STEM OPT valid until 2027-08; EU: no permit, would need sponsorship",
+  "needsSponsorship": true,
+  "studentStatus": "MS Computer Science, graduating 2026-05",
+  "availability": "Full-time from 2026-06",
+  "compensation": "Open; needs relocation support if onsite",
+  "notes": [
+    "Prioritize companies that explicitly state visa sponsorship.",
+    "Strong interest in data-infra and developer tools."
+  ]
+}

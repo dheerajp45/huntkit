@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.output/
+web/dist/
+*.log
+.env
+.env.*
+inbox/**
+!inbox/.gitkeep
+!inbox/README.md
+out/**
+!out/.gitkeep
+.DS_Store
+research/opportunities.json
+profile/intake.json

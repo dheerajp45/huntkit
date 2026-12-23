@@ -1,0 +1,85 @@
+# huntkit — change log
+
+Single running record of **every change and update** to this project. Many
+different agents (Claude, Cursor, Codex, …) and people work on huntkit, so this
+file is how they stay in sync: read the top entries before you start, and add a
+new entry for anything you change.
+
+## How to use this log
+
+- **Append an entry for every change** — code, docs, config, dependencies,
+  renames, deletions — and for notable project updates or decisions.
+- **Newest entry goes at the top** of the "Entries" section (reverse
+  chronological).
+- Keep each entry short: what changed, why, and how to find it (PR / commit /
+  files). One entry per logical change, not per file.
+- If a change reverses or supersedes an earlier one, say so and link the entry
+  it replaces — don't edit or delete old entries (this log is append-only).
+- Use ISO dates (`YYYY-MM-DD`). Record the author/agent so others know who to
+  ask.
+
+### Entry template
+
+```
+### YYYY-MM-DD — <short title>
+- **What:** <what changed>
+- **Why:** <reason / goal>
+- **By:** <person or agent>
+- **Refs:** <PR #, commit, or files>
+```
+
+> This is a project/development log. It is **not** a candidate's job-application
+> tracker — per-user job progress belongs in that user's local `out/` results,
+> which are gitignored and never committed.
+
+---
+
+## Entries
+
+### 2026-12-22 — Beginner-proof README
+- **What:** Rewrote the README for first-time users. Added "Before you start" (an agent that can run commands, web browsing for research, Git and Node). Step 1 now covers installing Git and Node, checking their versions, the exact `git clone` and `cd` commands, and opening the folder. The daily prompt now says "follow skill/SKILL.md" instead of "use the huntkit skill", plus a note to allow terminal commands. Removed "harness" jargon. Split the outputs table into agent-written files (safe from scans) and engine files (replaced on every scan). Added `AGENTS.md` and the pointer files to the project layout, a note that the web UI only scans, a troubleshooting table, and a plain-language "How huntkit stays honest" section. Also fast-forwarded `main` to include the safer hand-off commit (`397f409`).
+- **Why:** A beginner following the old README would get stuck on cloning, browsing, command permissions and a skill that is no longer installed separately. The outputs table was also out of date.
+- **By:** Claude (Opus 5.5) with Dheeraj.
+- **Refs:** `README.md`; committed directly to `main` at the owner's request.
+
+### 2026-12-22 — Safer hand-off between agents
+- **What:** The skill now saves `out/progress.md` after every step instead of at the end of a session, and saves each intake answer as soon as it is given. `progress.md` gained a "Notes from the candidate" section for preferences said in chat. Checked email drafts now go to `out/final-emails.md` and resume notes to `out/final-resume-notes.md`, because every scan rewrites `cold-emails.json` and `resume-draft.docx`. `AGENTS.md` opens with "read `out/progress.md` first", and its file table marks which files the engine overwrites. The README's daily prompt now starts with "Read AGENTS.md and follow it" and explains that switching agents is safe.
+- **Why:** People on free plans switch agents (Antigravity, Claude, OpenCode, Cursor) when their usage runs out. A session that stops without warning used to lose everything since the last save, and a rescan wiped edited drafts. Some agents may not load `AGENTS.md` on their own.
+- **By:** Claude (Opus 5.5) with Dheeraj.
+- **Refs:** `skill/SKILL.md`, `AGENTS.md`, `README.md`.
+
+### 2026-12-22 — MIT license, shared agent rules, cross-agent progress file
+- **What:** Added an MIT `LICENSE`. Added `AGENTS.md` as the single rules file for every agent, plus pointer files that only redirect to it: `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/huntkit.mdc` and `.github/copilot-instructions.md`. The skill now starts with "Step 0 — check for earlier progress" and ends every session by writing `out/progress.md` (private, gitignored). The README now lists which file each agent reads, so manually copying the skill is no longer needed.
+- **Why:** Others need legal permission to use the code. People switch between agents (Claude, Cursor, Codex, OpenCode, Gemini, …), so every agent must follow the same rules and continue from the same saved state rather than relying on chat history.
+- **By:** Claude (Opus 5.5) with Dheeraj.
+- **Refs:** `LICENSE`, `AGENTS.md`, pointer files, `skill/SKILL.md`, `README.md`, `package.json`.
+
+### 2026-12-22 — Updating guide and simpler skill rules
+- **What:** Added an `npm run update` script (git pull, install, build) and an "Updating to a new version" section in the README. It explains that personal data folders are gitignored and survive updates, and says to use `git clone` rather than a ZIP. Rewrote `skill/SKILL.md` for smaller agents: 7 golden rules up front, then 10 short steps (each with its command and output file), a field cheat-sheet table and a "when you are stuck" section.
+- **Why:** Friends who receive the project need a safe, one-command update path. Small models were losing rules buried in long paragraphs.
+- **By:** Claude (Opus 5.5) with Dheeraj.
+- **Refs:** `package.json`, `README.md`, `skill/SKILL.md`.
+
+### 2026-12-22 — Chat-driven skill, deeper code analysis, beginner README
+- **What:** SKILL.md now states the candidate works entirely through chat and the agent writes all files (intake, notes, research) — never asking the candidate to edit JSON. Strengthened the review step to analyze the whole project's **actual code** (real source files, functions, tests, history), not the README, file/folder names or dependency lists. Reworked the README "How to use" into a beginner-friendly Setup → Add materials → Daily usage flow, with CLI/UI kept as "other ways to run".
+- **Why:** Candidates shouldn't hand-edit files, reviews must judge real code rather than surface signals, and beginners needed a clear setup-then-daily workflow.
+- **By:** Claude (Opus 4.8) with Dheeraj.
+- **Refs:** `skill/SKILL.md`, `README.md`.
+
+### 2026-12-21 — Add this change log
+- **What:** Added `log.md` as the single append-only record of changes and updates, with a format all agents follow.
+- **Why:** Many agents and people will work on huntkit; a shared log keeps context consistent and prevents re-litigating settled changes.
+- **By:** Claude (Opus 4.8) with Dheeraj.
+- **Refs:** this file; pointer added in `README.md`.
+
+### 2026-12-20 — generalize to all levels + sponsorship
+- **What:**  Generalized screening beyond internships: a candidate **target** (seniority levels, regions, work authorization, sponsorship need) now drives matching, discovery queries and outreach. Added first-class visa-**sponsorship** handling and a formalized local intake at `profile/intake.json` (read by the scanner).
+- **Why:** The old name read as malicious and the tool was hardwired to internships; it should work for any level and situation (interns, new grads, B.Tech/MS/PhD, experienced, US/EU/AU/UK/remote, sponsorship cases) and be shareable.
+- **By:** Claude (Opus 4.8) with Dheeraj.
+- **Refs:** PR #1 (dheerajp45/huntkit), commit `2ce4061`. No regression: with no intake, behavior defaults to the prior internship/entry-level search. Typecheck clean, 18/18 tests pass.
+
+### 2026-12-20 — Initial engine
+- **What:** Initial local hybrid match engine — inbox scan → profile, harness research import, match screening, cold-email drafts, Word/LaTeX resume edits, localhost UI and CLI.
+- **Why:** Project starting point.
+- **By:** Dheeraj.
+- **Refs:** commit `729b775`.

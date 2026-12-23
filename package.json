@@ -1,0 +1,40 @@
+{
+  "name": "huntkit",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Local hybrid job-hunt engine — inbox dump, profile from LinkedIn/GitHub/projects, cold-email drafts, Word/LaTeX resume edits. Runs in your own agent harness.",
+  "type": "module",
+  "bin": {
+    "huntkit": "./dist/cli.js"
+  },
+  "scripts": {
+    "test": "tsx --test tests/recommendations.test.ts",
+    "test:api": "node tests/api-smoke.mjs",
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/server.ts",
+    "cli": "tsx src/cli.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "update": "git pull && npm install && npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "docx": "^9.5.0",
+    "express": "^5.1.0",
+    "mammoth": "^1.9.1",
+    "multer": "^2.0.2",
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^24.3.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}
