@@ -1,242 +1,161 @@
 # huntkit
 
-Find jobs, internships and startup outreach targets using **the AI agent you already have** (Claude, Cursor, Codex, OpenCode, Antigravity, …). You get an honest review of your work and job suggestions backed by sources. It works for **any** level and situation.
+**A job-search helper you run with any AI agent, including free ones.**
 
-Works for interns, new grads and B.Tech / master's / PhD students, and for experienced and senior hires, across the US, EU, AU, UK and remote — including visa-sponsorship cases (F-1 / STEM OPT, H-1B, Blue Card and similar). You tell it your target in a short chat; it screens roles against *your* situation.
+You chat with your AI agent. It learns about you, tells you honestly what to
+improve, finds jobs and newly funded startups every day, and writes emails
+that sound like you. Every fact comes with a link so you can check it.
 
-Your AI agent does the thinking and the web research. huntkit is the local tool it uses: it reads your files, checks the research and writes the results. huntkit has no AI of its own and needs no API key — it uses your agent's existing plan. A company raising money is a hint, never a promise that it will hire you.
+- **Nothing to install.** huntkit is just instruction files. Your agent does
+  the work.
+- **Works with any agent** that can browse the web and edit files: Claude
+  Code, Gemini CLI, Antigravity, Cursor, OpenCode, Codex, Copilot and others.
+- **Never sends anything.** You read every draft and send it yourself.
+- **Never makes things up.** Every job, contact, email address and news item
+  has its source right next to it.
+- **No repeats.** Every job and startup is tracked, so you never see the same
+  one twice.
+- **Your data stays on your computer.**
 
-- Runs on **your computer** — nothing is uploaded by huntkit
-- Uses **your** AI agent and your existing plan (free plans work too)
-- You drop files in one folder: `inbox/`
-- Results appear in: `out/`
+## Get started (2 minutes)
 
----
+### 1. Get an AI agent
 
-## How to use
+Use any agent that can **browse the web** and **read and write files in a
+folder**. Many have free plans. If you already use one, use that.
 
-You use huntkit **entirely through chat** with your AI coding agent (Cursor, Claude Code, Codex, …). You never edit JSON or config by hand — **you talk, and the agent writes the files for you.**
+### 2. Download huntkit
 
-### Before you start — what you need
+**Easiest:** on this page, click the green **Code** button → **Download ZIP**.
+Unzip it somewhere easy to find, like your Desktop.
 
-- **An AI coding agent** that can open a folder, read files and run terminal commands — for example Claude Code, Cursor, Codex, OpenCode or Antigravity. Free plans are fine.
-- **Web browsing in that agent**, for job research. If your agent can't browse, huntkit still reviews your work and prepares search ideas, but it can't check real job listings, so any jobs it mentions are unverified.
-- **Git** and **Node.js 20 or newer** (installed in Step 1).
+**If you use Git:**
 
-### Step 1 — One-time setup
+```bash
+git clone https://github.com/dheerajp45/huntkit.git
+```
 
-Do this once:
+### 3. Open the folder in your agent and say:
 
-1. Install **Git**: [git-scm.com/downloads](https://git-scm.com/downloads).
-2. Install **Node.js** (version 20 or newer): [nodejs.org](https://nodejs.org) — pick the "LTS" version.
-3. Check both installed. Open a terminal and run:
+> **Read AGENTS.md and set me up.**
 
-   ```bash
-   git --version
-   node --version
-   ```
+If your agent asks permission to read files, browse the web or write files,
+allow it.
 
-   You should see version numbers, and Node should start with `v20` or higher.
+Your agent will ask a few questions and ask for your resume and links (GitHub,
+LinkedIn, portfolio, blog, X, and so on). Then it reviews everything and tells
+you exactly what to fix in your resume, LinkedIn and projects.
 
-4. Download huntkit and go into its folder:
+## Every day
 
-   ```bash
-   git clone https://github.com/dheerajp45/huntkit.git
-   cd huntkit
-   ```
+Open the huntkit folder in your agent and say one of these:
 
-5. Install huntkit's dependencies:
-
-   ```bash
-   npm install
-   ```
-
-6. Open the `huntkit` folder in your AI agent (for example in Cursor: **File → Open Folder**).
-
-That's it. You don't need to install the skill anywhere. When you open this folder in your agent, it reads the rules file automatically:
-
-| Your agent | File it reads |
+| Say | What happens |
 | --- | --- |
-| Codex, OpenCode, Cursor, Windsurf, Zed, T3 Code | `AGENTS.md` |
-| Claude Code | `CLAUDE.md` → points to `AGENTS.md` |
-| Gemini CLI | `GEMINI.md` → points to `AGENTS.md` |
-| Cursor (older versions) | `.cursor/rules/huntkit.mdc` → points to `AGENTS.md` |
-| GitHub Copilot | `.github/copilot-instructions.md` → points to `AGENTS.md` |
+| **"Find me 10 jobs"** | Searches job sites for your level and country, skips anything you've seen, and shows a list with links |
+| **"Find me 5 startups"** | Finds recently funded startups in your field, who to contact, and why you fit |
+| **"2, 5, 7"** (numbers from the list) | Writes an email for each one, one at a time, with a source for every fact |
+| **"I sent it"** | Marks it as sent and reminds you to follow up later |
+| **"I got a new certificate"** / **"I finished a new project"** | Adds it and suggests just the changes it calls for |
+| **"Make my resume"** / **"Tailor my resume for Acme"** | Writes a clean resume you can save as a PDF from your browser |
+| **"What's next?"** | Tells you where you are and what to do next |
 
-All of these lead to the same rules in `AGENTS.md`. You can switch agents at any time: your progress is saved in files (`profile/`, `research/`, `out/progress.md`), so the new agent continues where the old one stopped.
+The agent always shows you a list first and waits for you to pick. Nothing is
+written or sent without you.
 
-If your agent isn't in the table, that's fine — the daily message in Step 3 starts with "Read AGENTS.md and follow it", which works in any agent.
+## What a result looks like
 
-### Step 2 — Add your materials
-
-Drop anything that shows your work into the **`inbox/`** folder — the only folder you ever touch:
-
-- LinkedIn PDF / data export
-- Resume (`.docx`, `.pdf`, `.tex`)
-- Old work documents
-- Local project folders or git clones
-- A plain note with your LinkedIn + GitHub URLs
-
-No need to rename or organize them — just drop them in.
-
-### Step 3 — Daily usage
-
-Each time you want to job-hunt, start a **new chat** in the project and paste this. It works the same in every agent — Claude, Cursor, OpenCode, Antigravity, Codex or any other:
-
-> Read AGENTS.md and follow it. Then follow skill/SKILL.md step by step. If out/progress.md exists, continue from where it says. Otherwise interview me about my target role, level, regions, work authorization and visa-sponsorship needs, and save it for me. Then review my actual work candidly, research matching roles, verify fit and eligibility, and draft truthful outreach I can review.
-
-**When the agent asks to run a command, allow it.** It needs to run huntkit commands like `npm run cli -- scan` in the terminal. These only read your files and write results into `out/`. They never send anything.
-
-**Switching agents is safe.** Free plans run out, so you may use Antigravity today and Claude or Cursor tomorrow. The agent saves your progress to files after every step, so the next agent picks up where the last one stopped. Paste the same message above and it will continue. If you're about to switch on purpose, say "save my progress" first.
-
-The agent then does everything through chat:
-
-1. **Interviews you** — asks about your target level, regions, work authorization and sponsorship, and writes your answers to `profile/intake.json` *for you*. You just answer in chat.
-2. **Reviews your real work** — reads your actual code and materials and tells you candidly where you are strong, weak or unproven.
-3. **Researches roles** — finds and verifies openings at your target level in your regions, using its own browsing.
-4. **Writes results into `out/`** for you to read:
-   - `candidate-review.md` — candid review of your abilities and gaps
-   - `opportunity-review.md` — researched roles with apply / skip reasons
-   - `final-emails.md` — checked outreach drafts ready for you to review (A/B subjects + follow-ups)
-   - `progress.md` — where your job hunt stands and what's next
-   - `matches.json`, `profile.json`, `assessment.json`, `resume-suggestions.md`, `resume-draft.docx`
-5. **You decide and send.** huntkit never sends anything — you review every draft and send it yourself.
-
-Repeat whenever you have new materials or want fresh research.
-
-### Updating to a new version
-
-When a new version of huntkit is released, run this inside the huntkit folder:
-
-```bash
-npm run update
+```
+12. Acme · Backend Engineer Intern · Bangalore, hybrid · posted 2026-12-20 (job post link, checked 2026-12-23)
+- Fit: Good fit. They want Python and Postgres; you used both in your expense-tracker project (repo link)
+- Watch out: they ask for Docker, which isn't in your work yet
+- Visa: "visa sponsorship available" (job post link)
 ```
 
-It pulls the latest code, installs any new dependencies and rebuilds. Your agent picks up the new rules automatically.
+Every line has its own source, so you can check any of it in one click.
 
-**Your data is safe.** Everything personal lives in folders that git ignores — `inbox/`, `profile/intake.json`, `research/opportunities.json` and `out/` — so updating never changes or deletes them.
+## Switching agents is safe
 
-Two things to remember:
+Free plans run out. When that happens, open the same folder in another agent
+and say **"Read AGENTS.md and continue."** All your progress is saved in
+files, not in the chat, so the new agent picks up where the last one stopped.
 
-- **Get huntkit with `git clone`, not a ZIP download.** A ZIP can't update itself; replacing the folder with a new ZIP would wipe your data folders.
-- **Don't edit huntkit's own code files.** Keep your changes to `inbox/` and let the agent manage `profile/` and `research/`. Then updates never conflict.
+## Your data
 
-### Other ways to run
+- Everything about you is saved in the `my-data/` folder on your computer.
+- It is **never** uploaded to the huntkit repo.
+- Want a backup, or want to use a remote (cloud) agent? Say **"back up my
+  data"**. Your agent will save `my-data/` to a **private** repo of your own.
 
-Chat (Step 3) is the main way to use huntkit. These are extras.
+## Your resume
 
-**Local web UI** — upload files and run a scan in your browser:
+Your agent writes your resume as a simple web page. Double-click it to open it
+in your browser, press **Ctrl+P** (**Cmd+P** on Mac), and choose **Save as
+PDF**. To edit it in Word, open the file in Word and save it as `.docx`.
 
-```bash
-npm start
-```
+Have a LaTeX resume? Your agent edits a copy, and you turn it into a PDF for
+free at [overleaf.com](https://www.overleaf.com).
 
-Open [http://127.0.0.1:8787](http://127.0.0.1:8787) → upload files → **Scan + match**.
+## Updating huntkit
 
-The web UI only scans. It does **not** interview you, review your code or research jobs — only your AI agent does those. If you use the UI alone, you get a profile and unverified company leads, but no real job matches. It does use your `profile/intake.json` if a chat has already created one.
+Your `my-data/` folder is never touched by updates.
 
-**Command line** — run the engine yourself (this is what your agent runs for you):
-
-```bash
-npm run cli -- scan --linkedin https://www.linkedin.com/in/you --github https://github.com/you
-npm run cli -- scan --project C:\path\to\your\repo
-npm run cli -- scan --research research/opportunities.json
-npm run cli -- patch-tex --file path/to/resume.tex
-```
-
-Optional: set `GITHUB_TOKEN` for higher GitHub API rate limits.
-
----
+- **If you used Git:** say **"update huntkit"**, or run `git pull`.
+- **If you downloaded the ZIP:** download the new ZIP, unzip it, and copy
+  your old `my-data/` folder into the new huntkit folder.
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| `git`, `node` or `npm` "not found" | Install Git and Node.js (Step 1), then **close and reopen** your terminal and agent. |
-| `npm install` fails | Check `node --version` shows `v20` or higher. Update Node from [nodejs.org](https://nodejs.org) if not. |
-| `git clone` says "repository not found" | The repo may be private. Ask the owner to add you, or to make it public. |
-| The agent started over instead of continuing | Paste the full Step 3 message again — it tells the agent to read `out/progress.md`. Or say: "Read out/progress.md and continue from the Next action." |
-| The agent doesn't seem to know about huntkit | Make sure you opened the `huntkit` folder itself in your agent (not a parent folder), and start your message with "Read AGENTS.md and follow it." |
-| The agent can't run commands | Allow terminal commands when it asks. Some agents have a setting or mode for this. |
-| No real jobs, only "unverified" ones | Your agent probably can't browse the web. Switch to an agent or mode that can, then continue — your progress is saved. |
-| LinkedIn link didn't work | LinkedIn often blocks automatic reading. On your LinkedIn profile, use the **Save to PDF** option (usually under **More** or **Resources**), then put the PDF in `inbox/`. |
-| GitHub says "rate limit" | Wait an hour, or set a `GITHUB_TOKEN` environment variable. |
-| `npm run update` shows a merge conflict | You probably edited one of huntkit's own files. Ask your agent: "Undo my changes to huntkit's code files, keep inbox/, profile/, research/ and out/, then run npm run update." |
-
----
-
-## What you get
-
-**Read these first** — your agent writes them, and scans never overwrite them:
-
-| File in `out/` | What it is |
-|--------|---------|
-| `progress.md` | Where your job hunt stands, your saved preferences, and the next step |
-| `candidate-review.md` | Honest review of your skills and gaps, with proof from your work |
-| `opportunity-review.md` | Researched jobs, each with an apply / skip reason |
-| `final-emails.md` | Outreach drafts the agent has checked — review, then send them yourself |
-| `final-resume-notes.md` | Recommended resume changes |
-
-**Engine output** — written by huntkit, and **replaced on every scan** (don't save your edits here):
-
-| File in `out/` | What it is |
-|--------|---------|
-| `profile.json` | Skills, projects and gaps found in your files |
-| `matches.json` | The verdict for each job: apply, cold outreach, stretch, skip or research needed |
-| `assessment.json` | Automatic strengths, limits and unknowns |
-| `cold-emails.json` | Raw email drafts (your agent checks these and saves the good ones to `final-emails.md`) |
-| `discovery-queries.json` | Search ideas for finding more companies |
-| `resume-suggestions.md` | What to tighten on your resume |
-| `resume-draft.docx` | Editable Word resume draft (convert it to PDF yourself) |
-
-Emails are only drafted when there's a real company fact and real proof from your work. Nothing is ever sent automatically.
-
----
-
-## Project layout
-
-```
-inbox/          ← you drop your files here (private)
-profile/        ← your intake.json: target, region, work auth, sponsorship (private)
-research/       ← jobs your agent researched (private)
-out/            ← results and progress.md (private)
-AGENTS.md       ← the one rules file every AI agent follows
-CLAUDE.md, GEMINI.md, .cursor/, .github/  ← small files that point agents to AGENTS.md
-skill/SKILL.md  ← step-by-step job-hunt instructions for the agent
-src/            ← huntkit engine code
-web/            ← local web UI
-log.md          ← history of changes to huntkit
-```
-
-"Private" means git ignores it: it stays on your computer and is never uploaded.
-
----
+| The agent can't search the web | Turn on web search or browsing in its settings, or use a different agent. huntkit needs web access to find jobs. |
+| The agent ignores the instructions | Say "Read AGENTS.md and follow it" at the start of the chat. |
+| The agent can't open a file | Paste the text in the chat instead. It will save it for you. |
+| The agent shows a job you've already seen | Say "check jobs.md for repeats". |
+| A LinkedIn page won't load | Paste the text of the page in the chat. |
 
 ## How huntkit stays honest
 
-- **Mentions aren't proof.** If "Python" appears ten times in your resume, it's still just a mention. Your agent judges your skills by reading your actual work.
-- **Weak and unproven are different.** "No evidence yet" is not the same as "can't do it", and the review keeps the two apart.
-- **No made-up jobs.** If research finds nothing, you get an empty list — never fake companies. Company lists found without research are marked as unverified leads.
-- **No fake odds.** huntkit never claims a percentage chance of getting hired.
-- **It follows *your* target.** Your level, regions, work authorization and sponsorship needs (from the interview, saved in `profile/intake.json`) decide what counts as a fit. A job at a different level is skipped. If you need sponsorship, a job that clearly says it doesn't sponsor is skipped, and a job that doesn't say either way stays an open question. With no interview yet, huntkit assumes an internship or entry-level search.
+- It never sends emails, messages or applications. You do.
+- It never invents jobs, people, emails, numbers or skills. If it doesn't
+  know, it says `unknown`.
+- Every fact has its source next to it.
+- Email addresses are labeled **published**, **seen in a post**, or
+  **guessed, may bounce**, so you know how far to trust each one.
+- It judges your projects by reading your real code, not your README.
+- It tells you what's weak as well as what's strong, and never promises an
+  interview.
 
-## Notes
+## What's inside
 
-- `inbox/`, `profile/`, `research/` and `out/` are private and never committed. Don't put passwords or secrets anywhere in the project.
-- Built with Node.js 20+ and TypeScript.
-
-## Development
-
-```bash
-npm ci
-npm run typecheck
-npm test
-npm run test:api
-npm run build
+```
+huntkit/
+  AGENTS.md            rules for every agent (start here)
+  skill/
+    SKILL.md           the menu: which file to open for each request
+    rules.md           the rules the agent always follows
+    setup.md           first-time setup and full review
+    update.md          adding a new certificate, project or job
+    find-jobs.md       daily job search
+    find-startups.md   daily startup search for cold emails
+    job-sites.md       job sites and funding news, by country
+    write-email.md     writing emails, one at a time
+    writing-style.md   how to sound human
+    resume.md          making or fixing a resume
+    backup.md          private backup and remote agents
+    templates/         blank versions of the files in my-data/
+  my-data/             your private files (never uploaded)
+  log.md               history of changes to huntkit
 ```
 
-Contributors and AI agents: read [`AGENTS.md`](AGENTS.md) first and add an entry to [`log.md`](log.md) for every change.
+`CLAUDE.md`, `GEMINI.md`, `.cursor/rules/` and `.github/copilot-instructions.md`
+only point to `AGENTS.md`, so every agent follows the same rules.
+
+## Contributing
+
+Read `AGENTS.md` ("Changing huntkit") and the top of `log.md` first. Add a
+`log.md` entry for every change.
 
 ## License
 
-[MIT](LICENSE) — free to use, copy, modify and share. Keep the copyright notice when you share it.
+MIT. See [LICENSE](LICENSE).

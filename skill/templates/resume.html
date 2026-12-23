@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--
+  huntkit resume template
+
+  For the agent:
+  - Replace every example line with the person's real details from my-data/profile.md.
+  - Put a source comment next to every bullet: <!- - source: URL or file - -> (without the spaces).
+  - Delete sections they have nothing for. Copy a block to add more entries.
+  - Keep it to one page for anyone with less than about 5 years of experience.
+  - Plain text only, single column. Applicant tracking systems read this layout well.
+
+  For the person:
+  - Double-click this file to open it in your browser.
+  - Press Ctrl+P (Cmd+P on Mac), choose "Save as PDF", and turn off "Headers and footers".
+  - To edit in Word: open this file in Word, then save it as .docx.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your Name, Resume</title>
+<style>
+  @page { margin: 0.5in; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Calibri, "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.35;
+    color: #111;
+    max-width: 8in;
+    margin: 0.4in auto;
+    padding: 0 0.3in;
+  }
+  h1 { font-size: 20pt; margin: 0 0 2px; text-align: center; }
+  .contact { text-align: center; margin: 0 0 10px; }
+  .contact a { color: #111; text-decoration: none; }
+  h2 {
+    font-size: 11pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid #111;
+    margin: 12px 0 6px;
+    padding-bottom: 1px;
+  }
+  .entry { margin: 0 0 7px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .row .title { font-weight: bold; }
+  .row .when { white-space: nowrap; }
+  .sub { font-style: italic; }
+  ul { margin: 2px 0 0; padding-left: 18px; }
+  li { margin: 1px 0; }
+  p { margin: 2px 0; }
+  a { color: #111; }
+  @media print {
+    body { margin: 0; padding: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Your Name</h1>
+<p class="contact">
+  City, Country · you@example.com · +00 00000 00000 ·
+  <a href="https://github.com/your-username">github.com/your-username</a> ·
+  <a href="https://linkedin.com/in/your-profile">linkedin.com/in/your-profile</a>
+</p>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><span class="title">University Name</span><span class="when">2022 – 2026</span></div>
+  <div class="row"><span class="sub">B.Tech in Computer Science, GPA 0.0/10</span><span class="when">City</span></div>
+</div>
+
+<h2>Projects</h2>
+<div class="entry">
+  <div class="row">
+    <span class="title">Project Name · <a href="https://github.com/your-username/project">github.com/your-username/project</a></span>
+    <span class="when">2025</span>
+  </div>
+  <ul>
+    <li>Built … using … so that …</li><!-- source: -->
+    <li>Wrote … which …</li><!-- source: -->
+  </ul>
+</div>
+
+<h2>Experience</h2>
+<div class="entry">
+  <div class="row"><span class="title">Role, Company</span><span class="when">May 2025 – Jul 2025</span></div>
+  <ul>
+    <li>Did … which led to …</li><!-- source: -->
+  </ul>
+</div>
+
+<h2>Skills</h2>
+<p><strong>Languages:</strong> …</p><!-- source: -->
+<p><strong>Tools and frameworks:</strong> …</p><!-- source: -->
+
+<h2>Certificates</h2>
+<ul>
+  <li>Certificate Name, Issuer, 2025</li><!-- source: -->
+</ul>
+
+</body>
+</html>

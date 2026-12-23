@@ -1,15 +1,14 @@
-node_modules/
-dist/
-.output/
-web/dist/
-*.log
+# Your private data. Never committed to huntkit.
+my-data/*
+!my-data/README.md
+!my-data/about-me/
+my-data/about-me/*
+!my-data/about-me/README.md
+
+# System and editor files
+.DS_Store
+Thumbs.db
 .env
 .env.*
-inbox/**
-!inbox/.gitkeep
-!inbox/README.md
-out/**
-!out/.gitkeep
-.DS_Store
-research/opportunities.json
-profile/intake.json
+*.log
+node_modules/

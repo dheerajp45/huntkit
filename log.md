@@ -29,12 +29,18 @@ new entry for anything you change.
 ```
 
 > This is a project/development log. It is **not** a candidate's job-application
-> tracker — per-user job progress belongs in that user's local `out/` results,
-> which are gitignored and never committed.
+> tracker — per-user job progress belongs in that user's local `my-data/`
+> folder, which is gitignored and never committed.
 
 ---
 
 ## Entries
+
+### 2026-12-23 — Rebuilt as an instruction-only skill (no code)
+- **What:** Removed the TypeScript engine, the web UI, the tests and all npm files (`src/`, `web/`, `tests/`, `package.json`, `tsconfig.json`). huntkit is now only instruction files that any agent can follow, with nothing to install. New `skill/` layout: `SKILL.md` (menu), `rules.md`, `setup.md`, `update.md`, `find-jobs.md`, `find-startups.md`, `job-sites.md`, `write-email.md`, `writing-style.md`, `resume.md`, `backup.md` and `templates/`. All private data moved into one folder, `my-data/`, replacing `inbox/`, `profile/`, `research/` and `out/`. New behavior: every fact has its source on the same line; every job and startup is tracked in `my-data/jobs.md` and `my-data/startups.md` so nothing repeats; the agent shows a list, waits for the person to pick, and drafts one email at a time; contact emails are labeled published, seen in a post, or guessed (only with two published examples of the pattern). The resume is now an HTML template that prints to PDF from the browser, or a copy of the person's `.tex` compiled on Overleaf. Optional private backup of `my-data/` as its own repo, so remote agents can be used. AGENTS.md rule 6 now points to `my-data/`, and rule 7 (sources next to every fact) was added. Rewrote `README.md` and `AGENTS.md`.
+- **Why:** The goal is that anyone can use huntkit with minimal effort, including people on free agents. Installing Git and Node and running npm commands was the main barrier. The agent is better than fixed rules at research and writing, and the engine's template emails sounded robotic. This follows the owner's workflow: one-time setup and full review, incremental updates, daily job and startup searches, pick then draft, human-sounding writing, full tracking, local data.
+- **By:** Claude (Opus 5.5) with Dheeraj.
+- **Refs:** Supersedes the engine described in all entries below. The last engine version is commit `77d1588` in the `dheerajp45/huntkit` history.
 
 ### 2026-12-22 — Beginner-proof README
 - **What:** Rewrote the README for first-time users. Added "Before you start" (an agent that can run commands, web browsing for research, Git and Node). Step 1 now covers installing Git and Node, checking their versions, the exact `git clone` and `cd` commands, and opening the folder. The daily prompt now says "follow skill/SKILL.md" instead of "use the huntkit skill", plus a note to allow terminal commands. Removed "harness" jargon. Split the outputs table into agent-written files (safe from scans) and engine files (replaced on every scan). Added `AGENTS.md` and the pointer files to the project layout, a note that the web UI only scans, a troubleshooting table, and a plain-language "How huntkit stays honest" section. Also fast-forwarded `main` to include the safer hand-off commit (`397f409`).
